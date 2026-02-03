@@ -1,0 +1,524 @@
+/* ======================================= */
+/* ESTILOS DO JOGO */
+/* ======================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #1a3c27;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    overflow: hidden;
+}
+
+/* Container do jogo */
+#gameContainer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Área do jogo */
+#game {
+    width: 800px;
+    height: 800px;
+    background-color: #2a4d3c;
+    position: relative;
+    overflow: hidden;
+    border: 4px solid #3a6b4a;
+    background-size: cover;
+    background-position: center;
+    border-radius: 15px;
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+}
+
+/* Jogador */
+#player {
+    width: 60px;
+    height: 60px;
+    position: absolute;
+    left: 375px;
+    top: 275px;
+    transition: none !important;
+    z-index: 100;
+}
+
+/* Estados do jogador */
+#player.idle-down {
+    background: url('image/player-idle-down.gif') center/contain no-repeat !important;
+    background-color: transparent !important;
+}
+
+#player.walk-down {
+    background: url('image/player-walking-down.gif') center/contain no-repeat !important;
+    background-color: transparent !important;
+}
+
+#player.idle-up {
+    background: url('image/player-idle-down.gif') center/contain no-repeat !important;
+    background-color: transparent !important;
+}
+
+#player.walk-up {
+    background: url('image/player-walking-up.gif') center/contain no-repeat !important;
+    background-color: transparent !important;
+}
+
+#player.idle-left {
+    background: url('image/player-idle-left.png') center/contain no-repeat !important;
+    background-color: transparent !important;
+}
+
+#player.walk-left {
+    background: url('image/player-walking-left.gif') center/contain no-repeat !important;
+    background-color: transparent !important;
+}
+
+#player.idle-right {
+    background: url('image/player-idle-right.png') center/contain no-repeat !important;
+    background-color: transparent !important;
+}
+
+#player.walk-right {
+    background: url('image/player-walking-right.gif') center/contain no-repeat !important;
+    background-color: transparent !important;
+}
+
+/* NPC */
+#npc {
+    width: 50px;
+    height: 50px;
+    background: url('image/capybara.png') center/contain no-repeat;
+    position: absolute;
+    display: none;
+    left: 370px;
+    top: 270px;
+}
+
+/* Moedas */
+.coin {
+    width: 40px;
+    height: 40px;
+    background: url("image/little-tree.png") center/contain no-repeat;
+    border-radius: 50%;
+    position: absolute;
+    z-index: 40;
+    animation: coinGlow 2s infinite alternate;
+}
+
+@keyframes coinGlow {
+    0% { transform: scale(1); box-shadow: 0 0 10px #ffd700; }
+    100% { transform: scale(1.1); box-shadow: 0 0 20px #ffd700; }
+}
+
+/* Diálogo */
+#dialogueBox {
+    width: 600px;
+    padding: 20px;
+    background: rgba(42, 77, 60, 0.95);
+    color: #e8f5e9;
+    border: 3px solid #4caf50;
+    position: absolute;
+    left: 50%;
+    top: 70%;
+    transform: translateX(-50%);
+    display: none;
+    z-index: 1000;
+    border-radius: 15px;
+    text-align: center;
+    font-size: 18px;
+    backdrop-filter: blur(5px);
+    box-shadow: 0 0 30px rgba(76, 175, 80, 0.3);
+    line-height: 1.6;
+}
+
+/* Caixa de Curiosidades */
+#curiosityBox {
+    width: 500px;
+    padding: 25px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(232, 245, 233, 0.95) 100%);
+    color: #2e7d32;
+    border: 4px solid #4caf50;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    display: none;
+    z-index: 2000;
+    border-radius: 20px;
+    text-align: center;
+    font-size: 16px;
+    box-shadow: 0 0 40px rgba(76, 175, 80, 0.5);
+    animation: slideIn 0.5s ease-out;
+}
+
+@keyframes slideIn {
+    from { transform: translate(-50%, -60%); opacity: 0; }
+    to { transform: translate(-50%, -50%); opacity: 1; }
+}
+
+#curiosityTitle {
+    font-size: 22px;
+    font-weight: bold;
+    margin-bottom: 15px;
+    color: #1b5e20;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+#curiosityText {
+    line-height: 1.8;
+    margin-bottom: 15px;
+    font-size: 17px;
+    color: #333;
+}
+
+#curiosityProgress {
+    font-size: 14px;
+    color: #666;
+    font-style: italic;
+    margin-top: 10px;
+}
+
+/* Contador de Moedas */
+#coinCounter {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: rgba(42, 77, 60, 0.9);
+    color: #4caf50;
+    padding: 12px 20px;
+    border-radius: 25px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    border: 2px solid #4caf50;
+    box-shadow: 0 0 15px rgba(76, 175, 80, 0.3);
+    display: none;
+    z-index: 100;
+}
+
+/* Contador de Curiosidades */
+#curiosityCounter {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    background: rgba(42, 77, 60, 0.9);
+    color: #81c784;
+    padding: 12px 20px;
+    border-radius: 25px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    border: 2px solid #81c784;
+    box-shadow: 0 0 15px rgba(129, 199, 132, 0.3);
+    display: none;
+    z-index: 100;
+}
+
+/* Transição de Mapa */
+.map-transition {
+    animation: mapFade 0.3s ease;
+}
+
+@keyframes mapFade {
+    0% { opacity: 1; }
+    50% { opacity: 0.5; }
+    100% { opacity: 1; }
+}
+
+/* Efeito de Coleta */
+.collect-effect {
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    background: radial-gradient(circle, #4caf50 0%, transparent 70%);
+    border-radius: 50%;
+    animation: collectAnim 0.6s ease-out;
+    z-index: 100;
+}
+
+#controlsHint {
+    position: fixed;
+    bottom: 15px;
+    left: 15px;
+    background: rgba(0, 0, 0, 0.6);
+    padding: 12px 18px;
+    border-radius: 10px;
+    font-size: 14px;
+    color: white;
+    font-family: "Segoe UI", Arial, sans-serif;
+    z-index: 9999;
+    line-height: 1.3;
+    box-shadow: 0 0 10px rgba(0,0,0,0.5);
+}
+
+@keyframes collectAnim {
+    0% { transform: scale(0.5); opacity: 1; }
+    100% { transform: scale(2); opacity: 0; }
+}
+
+/* ======================================= */
+/* ESTILOS DO JOGO (ADICIONE NO FINAL) */
+/* ======================================= */
+
+/* Container do jogo */
+#gameContainer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: #1a3c27;
+}
+
+/* Área do jogo */
+#game {
+    width: 800px;
+    height: 800px;
+    background-color: #2a4d3c;
+    position: relative;
+    overflow: hidden;
+    border: 4px solid #3a6b4a;
+    background-size: cover;
+    background-position: center;
+    border-radius: 15px;
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+}
+
+/* Jogador */
+#player {
+    width: 60px;
+    height: 60px;
+    position: absolute;
+    left: 375px;
+    top: 275px;
+    transition: none !important;
+    z-index: 100;
+}
+
+/* Estados do jogador */
+#player.idle-down {
+    background: url('image/player-idle-down.gif') center/contain no-repeat !important;
+    background-color: transparent !important;
+}
+
+#player.walk-down {
+    background: url('image/player-walking-down.gif') center/contain no-repeat !important;
+    background-color: transparent !important;
+}
+
+#player.idle-up {
+    background: url('image/player-idle-down.gif') center/contain no-repeat !important;
+    background-color: transparent !important;
+}
+
+#player.walk-up {
+    background: url('image/player-walking-up.gif') center/contain no-repeat !important;
+    background-color: transparent !important;
+}
+
+#player.idle-left {
+    background: url('image/player-idle-left.png') center/contain no-repeat !important;
+    background-color: transparent !important;
+}
+
+#player.walk-left {
+    background: url('image/player-walking-left.gif') center/contain no-repeat !important;
+    background-color: transparent !important;
+}
+
+#player.idle-right {
+    background: url('image/player-idle-right.png') center/contain no-repeat !important;
+    background-color: transparent !important;
+}
+
+#player.walk-right {
+    background: url('image/player-walking-right.gif') center/contain no-repeat !important;
+    background-color: transparent !important;
+}
+
+/* NPC */
+#npc {
+    width: 50px;
+    height: 50px;
+    background: url('image/capybara.png') center/contain no-repeat;
+    position: absolute;
+    display: none;
+    left: 370px;
+    top: 270px;
+}
+
+/* Moedas */
+.coin {
+    width: 40px;
+    height: 40px;
+    background: url("image/little-tree.png") center/contain no-repeat;
+    border-radius: 50%;
+    position: absolute;
+    z-index: 40;
+    animation: coinGlow 2s infinite alternate;
+}
+
+@keyframes coinGlow {
+    0% { transform: scale(1); box-shadow: 0 0 10px #ffd700; }
+    100% { transform: scale(1.1); box-shadow: 0 0 20px #ffd700; }
+}
+
+/* Diálogo */
+#dialogueBox {
+    width: 600px;
+    padding: 20px;
+    background: rgba(42, 77, 60, 0.95);
+    color: #e8f5e9;
+    border: 3px solid #4caf50;
+    position: absolute;
+    left: 50%;
+    top: 70%;
+    transform: translateX(-50%);
+    display: none;
+    z-index: 1000;
+    border-radius: 15px;
+    text-align: center;
+    font-size: 18px;
+    backdrop-filter: blur(5px);
+    box-shadow: 0 0 30px rgba(76, 175, 80, 0.3);
+    line-height: 1.6;
+}
+
+/* Caixa de Curiosidades */
+#curiosityBox {
+    width: 500px;
+    padding: 25px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(232, 245, 233, 0.95) 100%);
+    color: #2e7d32;
+    border: 4px solid #4caf50;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    display: none;
+    z-index: 2000;
+    border-radius: 20px;
+    text-align: center;
+    font-size: 16px;
+    box-shadow: 0 0 40px rgba(76, 175, 80, 0.5);
+    animation: slideIn 0.5s ease-out;
+}
+
+@keyframes slideIn {
+    from { transform: translate(-50%, -60%); opacity: 0; }
+    to { transform: translate(-50%, -50%); opacity: 1; }
+}
+
+#curiosityTitle {
+    font-size: 22px;
+    font-weight: bold;
+    margin-bottom: 15px;
+    color: #1b5e20;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+#curiosityText {
+    line-height: 1.8;
+    margin-bottom: 15px;
+    font-size: 17px;
+    color: #333;
+}
+
+#curiosityProgress {
+    font-size: 14px;
+    color: #666;
+    font-style: italic;
+    margin-top: 10px;
+}
+
+/* Contador de Moedas */
+#coinCounter {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: rgba(42, 77, 60, 0.9);
+    color: #4caf50;
+    padding: 12px 20px;
+    border-radius: 25px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    border: 2px solid #4caf50;
+    box-shadow: 0 0 15px rgba(76, 175, 80, 0.3);
+    display: block;
+    z-index: 100;
+}
+
+/* Contador de Curiosidades */
+#curiosityCounter {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    background: rgba(42, 77, 60, 0.9);
+    color: #81c784;
+    padding: 12px 20px;
+    border-radius: 25px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    border: 2px solid #81c784;
+    box-shadow: 0 0 15px rgba(129, 199, 132, 0.3);
+    display: none;
+    z-index: 100;
+}
+
+/* Transição de Mapa */
+.map-transition {
+    animation: mapFade 0.3s ease;
+}
+
+@keyframes mapFade {
+    0% { opacity: 1; }
+    50% { opacity: 0.5; }
+    100% { opacity: 1; }
+}
+
+/* Efeito de Coleta */
+.collect-effect {
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    background: radial-gradient(circle, #4caf50 0%, transparent 70%);
+    border-radius: 50%;
+    animation: collectAnim 0.6s ease-out;
+    z-index: 100;
+}
+
+#controlsHint {
+    position: fixed;
+    bottom: 15px;
+    left: 15px;
+    background: rgba(0, 0, 0, 0.6);
+    padding: 12px 18px;
+    border-radius: 10px;
+    font-size: 14px;
+    color: white;
+    font-family: "Segoe UI", Arial, sans-serif;
+    z-index: 9999;
+    line-height: 1.3;
+    box-shadow: 0 0 10px rgba(0,0,0,0.5);
+}
+
+@keyframes collectAnim {
+    0% { transform: scale(0.5); opacity: 1; }
+    100% { transform: scale(2); opacity: 0; }
+}
